@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo Design Brief</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --border: #e2ddd6;
+    --border-strong: #c8c2b8;
+    --text: #1a1916;
+    --muted: #6b6760;
+    --hint: #a09c97;
+    --accent: #1a1916;
+    --chip-bg: #ffffff;
+    --chip-active-bg: #1a1916;
+    --chip-active-text: #ffffff;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --surface: #1e1d1b;
+      --border: #2e2c29;
+      --border-strong: #403e3a;
+      --text: #f0ede8;
+      --muted: #9a968f;
+      --hint: #635f59;
+      --accent: #f0ede8;
+      --chip-bg: #1e1d1b;
+      --chip-active-bg: #f0ede8;
+      --chip-active-text: #141412;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 3rem 1.5rem;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2.5rem 2rem;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1.5px solid var(--text);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .title { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--text); }
+  .subtitle { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .brand { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hint); text-align: right; }
+
+  .section { margin-bottom: 2rem; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--hint);
+    margin-bottom: 0.85rem;
+    padding-bottom: 5px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .full { grid-column: 1 / -1; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 11px; color: var(--muted); letter-spacing: 0.02em; }
+
+  input[type="text"], textarea, select {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 0 3px rgba(26,25,22,0.05);
+  }
+
+  textarea { resize: none; }
+
+  .check-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 0.5px solid var(--border);
+    border-radius: 100px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    background: var(--chip-bg);
+    transition: all 0.12s;
+  }
+
+  .chip:hover { border-color: var(--border-strong); color: var(--text); }
+  .chip.selected { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
+
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  .swatch {
+    width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent;
+    outline: 2px solid transparent;
+    transition: transform 0.1s, outline-color 0.1s;
+  }
+  .swatch:hover { transform: scale(1.15); }
+  .swatch.picked { outline-color: var(--text); outline-offset: 2px; }
+  .swatch-label { font-size: 11px; color: var(--hint); }
+
+  .scale-row { display: flex; gap: 5px; margin-top: 3px; }
+  .scale-btn {
+    width: 34px; height: 34px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border);
+    font-size: 12px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted);
+    background: var(--chip-bg);
+    transition: all 0.1s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .scale-btn:hover { border-color: var(--border-strong); color: var(--text); }
+  .scale-btn.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--hint); margin-top: 3px; }
+
+  .footer {
+    border-top: 0.5px solid var(--border);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-note { font-size: 11px; color: var(--hint); }
+
+  .submit-btn {
+    background: var(--accent);
+    color: var(--chip-active-text);
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 22px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: opacity 0.1s;
+  }
+
+  .submit-btn:hover { opacity: 0.8; }
+
+  .thank-you {
+    display: none;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  .thank-you h2 { font-family: 'DM Serif Display', serif; font-size: 24px; font-weight: 400; margin-bottom: 0.5rem; }
+  .thank-you p { color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 540px) {
+    .page { padding: 1.75rem 1.25rem; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+    .header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { border: none; border-radius: 0; box-shadow: none; }
+    .submit-btn { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page" id="form-page">
+  <div class="header">
+    <div>
+      <div class="title">Logo design brief</div>
+      <div class="subtitle">Help us create something that truly represents you</div>
+    </div>
+    <div class="brand">Client intake form</div>
+  </div>
+
+  <!-- 01 -->
+  <div class="section">
+    <div class="section-label">01 — Business basics</div>
+    <div class="grid-2">
+      <div class="field"><label>Business / brand name</label><input type="text" placeholder="e.g. Acme Studio"></div>
+      <div class="field"><label>Industry / sector</label><input type="text" placeholder="e.g. Tech, F&B, Fashion"></div>
+      <div class="field full"><label>What does your business do? (1–2 sentences)</label><textarea rows="2" placeholder="Briefly describe your product, service, or mission…"></textarea></div>
+      <div class="field"><label>Target audience</label><input type="text" placeholder="e.g. Young professionals, parents…"></div>
+      <div class="field"><label>Primary market / region</label><input type="text" placeholder="e.g. US, Global, Southeast Asia"></div>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div class="section">
+    <div class="section-label">02 — Logo details</div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Logo type preferred</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">Wordmark</span>
+          <span class="chip" onclick="toggle(this)">Lettermark</span>
+          <span class="chip" onclick="toggle(this)">Icon + text</span>
+          <span class="chip" onclick="toggle(this)">Icon only</span>
+          <span class="chip" onclick="toggle(this)">Emblem</span>
+          <span class="chip" onclick="toggle(this)">Open to ideas</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Where will the logo be used?</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">Website</span>
+          <span class="chip" onclick="toggle(this)">Social media</span>
+          <span class="chip" onclick="toggle(this)">Print / packaging</span>
+          <span class="chip" onclick="toggle(this)">Signage</span>
+          <span class="chip" onclick="toggle(this)">Apparel</span>
+          <span class="chip" onclick="toggle(this)">App / digital</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <div class="section">
+    <div class="section-label">03 — Look & feel</div>
+    <div class="grid-2" style="margin-bottom: 12px;">
+      <div class="field">
+        <label>Brand personality (choose up to 3)</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">Bold</span>
+          <span class="chip" onclick="toggle(this)">Minimal</span>
+          <span class="chip" onclick="toggle(this)">Playful</span>
+          <span class="chip" onclick="toggle(this)">Luxurious</span>
+          <span class="chip" onclick="toggle(this)">Trustworthy</span>
+          <span class="chip" onclick="toggle(this)">Innovative</span>
+          <span class="chip" onclick="toggle(this)">Organic</span>
+          <span class="chip" onclick="toggle(this)">Authoritative</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Style direction</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">Modern / clean</span>
+          <span class="chip" onclick="toggle(this)">Classic / timeless</span>
+          <span class="chip" onclick="toggle(this)">Geometric</span>
+          <span class="chip" onclick="toggle(this)">Hand-drawn</span>
+          <span class="chip" onclick="toggle(this)">Abstract</span>
+          <span class="chip" onclick="toggle(this)">Vintage / retro</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-bottom: 12px;">
+      <div class="field" style="margin-bottom: 6px;"><label>Colour preference — select all that appeal</label></div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#1a1916" title="Black" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#d6d0c7" title="Neutral" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#2563EB" title="Blue" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#059669" title="Green" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#D97706" title="Amber" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#DC2626" title="Red" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#7C3AED" title="Purple" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#DB2777" title="Pink" onclick="toggleSwatch(this)"></div>
+        <div class="swatch" style="background:#0D9488" title="Teal" onclick="toggleSwatch(this)"></div>
+      </div>
+    </div>
+    <div class="field"><label>Any colours to avoid?</label><input type="text" placeholder="e.g. Orange, neon tones…"></div>
+  </div>
+
+  <!-- 04 -->
+  <div class="section">
+    <div class="section-label">04 — Tone & direction</div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Traditional ←→ Modern</label>
+        <div class="scale-row" id="scale-modern">
+          <div class="scale-btn" onclick="setScale('scale-modern',this)">1</div>
+          <div class="scale-btn" onclick="setScale('scale-modern',this)">2</div>
+          <div class="scale-btn" onclick="setScale('scale-modern',this)">3</div>
+          <div class="scale-btn" onclick="setScale('scale-modern',this)">4</div>
+          <div class="scale-btn" onclick="setScale('scale-modern',this)">5</div>
+        </div>
+        <div class="scale-ends"><span>Traditional</span><span>Modern</span></div>
+      </div>
+      <div class="field">
+        <label>Simple ←→ Complex</label>
+        <div class="scale-row" id="scale-complex">
+          <div class="scale-btn" onclick="setScale('scale-complex',this)">1</div>
+          <div class="scale-btn" onclick="setScale('scale-complex',this)">2</div>
+          <div class="scale-btn" onclick="setScale('scale-complex',this)">3</div>
+          <div class="scale-btn" onclick="setScale('scale-complex',this)">4</div>
+          <div class="scale-btn" onclick="setScale('scale-complex',this)">5</div>
+        </div>
+        <div class="scale-ends"><span>Simple</span><span>Complex</span></div>
+      </div>
+      <div class="field full"><label>Logos you admire (brand names or describe styles)</label><input type="text" placeholder="e.g. Apple — minimal; Nike — dynamic; Mailchimp — playful"></div>
+      <div class="field full"><label>Logos or styles you dislike</label><input type="text" placeholder="Anything we should steer clear of?"></div>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <div class="section">
+    <div class="section-label">05 — Assets & timeline</div>
+    <div class="grid-3">
+      <div class="field">
+        <label>Existing assets to incorporate?</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">Tagline</span>
+          <span class="chip" onclick="toggle(this)">Icon / symbol</span>
+          <span class="chip" onclick="toggle(this)">Specific font</span>
+          <span class="chip" onclick="toggle(this)">None</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Concepts requested</label>
+        <div class="check-group">
+          <span class="chip" onclick="toggle(this)">1</span>
+          <span class="chip" onclick="toggle(this)">2–3</span>
+          <span class="chip" onclick="toggle(this)">4+</span>
+        </div>
+      </div>
+      <div class="field"><label>Desired timeline</label><input type="text" placeholder="e.g. 2 weeks, ASAP"></div>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div class="section" style="margin-bottom: 0.5rem;">
+    <div class="section-label">06 — Anything else</div>
+    <div class="field"><label>Additional notes, inspiration, or must-haves</label><textarea rows="3" placeholder="Share anything that will help us understand your vision…"></textarea></div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-note">Please complete all sections before submitting</div>
+    <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">Submit brief →</button>
+  </div>
+</div>
+
+<div class="thank-you" id="thank-you">
+  <h2>Thank you!</h2>
+  <p>Your brief has been received. We'll be in touch shortly.</p>
+</div>
+
+<script>
+  function toggle(el) { el.classList.toggle('selected'); }
+  function toggleSwatch(el) { el.classList.toggle('picked'); }
+  function setScale(id, btn) {
+    document.querySelectorAll('#' + id + ' .scale-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  async function handleSubmit() {
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    // Collect text inputs
+    const inputs = document.querySelectorAll('input[type="text"], textarea');
+    const labels = [
+      'Business / brand name', 'Industry / sector', 'What does your business do',
+      'Target audience', 'Primary market / region',
+      'Any colours to avoid',
+      'Logos you admire', 'Logos or styles you dislike',
+      'Desired timeline', 'Additional notes'
+    ];
+    const data = {};
+    inputs.forEach((el, i) => { data[labels[i] || 'Field ' + i] = el.value || '—'; });
+
+    // Collect chips
+    const sections = {
+      'Logo type': '#form-page .section:nth-child(3)',
+      'Used where': '#form-page .section:nth-child(3)',
+    };
+    document.querySelectorAll('.section').forEach(section => {
+      const sectionTitle = section.querySelector('.section-label')?.textContent || '';
+      section.querySelectorAll('.check-group').forEach(group => {
+        const fieldLabel = group.closest('.field')?.querySelector('label')?.textContent || sectionTitle;
+        const selected = [...group.querySelectorAll('.chip.selected')].map(c => c.textContent.trim());
+        data[fieldLabel] = selected.length ? selected.join(', ') : '—';
+      });
+    });
+
+    // Collect swatches
+    const picked = [...document.querySelectorAll('.swatch.picked')].map(s => s.title);
+    data['Colour preference'] = picked.length ? picked.join(', ') : '—';
+
+    // Collect scales
+    const modernVal = document.querySelector('#scale-modern .scale-btn.active');
+    const complexVal = document.querySelector('#scale-complex .scale-btn.active');
+    data['Traditional ↔ Modern (1=Traditional, 5=Modern)'] = modernVal ? modernVal.textContent : '—';
+    data['Simple ↔ Complex (1=Simple, 5=Complex)'] = complexVal ? complexVal.textContent : '—';
+
+    try {
+      const res = await fetch('https://formspree.io/f/xbdwprjj', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        document.getElementById('form-page').style.display = 'none';
+        document.getElementById('thank-you').style.display = 'block';
+      } else {
+        btn.textContent = 'Something went wrong — try again';
+        btn.disabled = false;
+      }
+    } catch (e) {
+      btn.textContent = 'Network error — try again';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
